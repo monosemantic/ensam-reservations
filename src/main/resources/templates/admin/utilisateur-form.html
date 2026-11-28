@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
 <body>
 <div layout:fragment="content">
-  <h3 th:text="${utilisateur.id == null} ? 'Nouvel utilisateur' : 'Modifier l''utilisateur'"></h3>
+  <h3 th:text="${utilisateur.id == null} ? 'Nouvel utilisateur' : 'Modifier l\'utilisateur'"></h3>
   <form th:action="@{/admin/utilisateurs/save}" th:object="${utilisateur}" method="post" class="w-50">
     <input type="hidden" th:field="*{id}">
     <div class="mb-3">
