@@ -1,6 +1,7 @@
 package ma.ensam.reservations.service;
 
 import java.util.List;
+import java.util.Optional;
 import ma.ensam.reservations.dao.repositories.UtilisateurRepository;
 import ma.ensam.reservations.dao.entities.Utilisateur;
 import ma.ensam.reservations.exception.ResourceNotFoundException;
@@ -45,5 +46,10 @@ public class UtilisateurManager implements UtilisateurService {
       throw new OperationInterditeException("Impossible de supprimer : cet utilisateur a des réservations.");
     }
     utilisateurRepository.deleteById(id);
+  }
+
+  @Override
+  public Optional<Utilisateur> getUtilisateurByEmail(String email) {
+    return utilisateurRepository.findByEmailIgnoreCase(email.trim());
   }
 }

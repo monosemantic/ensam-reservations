@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content" class="mx-auto" style="max-width:420px">
+  <h3 class="mb-3">Connexion</h3>
+  <form th:action="@{/login}" method="post">
+    <div class="mb-3">
+      <label for="email" class="form-label">E-mail</label>
+      <input id="email" name="email" type="email" class="form-control" required
+             placeholder="prenom.nom@ensam.ma">
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+  </form>
+</div>
+</body>
+</html>

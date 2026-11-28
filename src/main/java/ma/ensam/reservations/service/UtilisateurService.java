@@ -2,6 +2,7 @@ package ma.ensam.reservations.service;
 
 import ma.ensam.reservations.dao.entities.Utilisateur;
 import java.util.List;
+import java.util.Optional;
 
 public interface UtilisateurService {
 
@@ -14,4 +15,6 @@ public interface UtilisateurService {
   Utilisateur saveUtilisateur(Utilisateur utilisateur);
 
   void deleteUtilisateur(Long id);
+
+  Optional<Utilisateur> getUtilisateurByEmail(String email);
 }
