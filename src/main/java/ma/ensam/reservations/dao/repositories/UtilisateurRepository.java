@@ -8,5 +8,7 @@ import java.util.List;
 public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> {
   boolean existsByEmailIgnoreCase(String email);
 
+  boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
+
   List<Utilisateur> findByEmail(String email);
 }

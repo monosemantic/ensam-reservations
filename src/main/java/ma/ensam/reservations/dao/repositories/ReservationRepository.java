@@ -14,6 +14,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
   boolean existsBySalleId(Long salleId);
 
+  boolean existsByUtilisateurId(Long utilisateurId);
+
   List<Reservation> findByUtilisateurId(Long utilisateurId);
 
   @Query("""
