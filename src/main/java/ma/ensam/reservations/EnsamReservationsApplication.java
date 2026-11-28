@@ -35,7 +35,7 @@ public class EnsamReservationsApplication {
 
         Utilisateur admin = new Utilisateur(null, "Bourghel", "Badr Eddine", "badreddine.admin@ensam.ma", Role.ADMIN,
             null);
-        Utilisateur prof = new Utilisateur(null, "Achoubir", "Adam", "adam.alami@ensam.ma", Role.ENSEIGNANT, null);
+        Utilisateur prof = new Utilisateur(null, "Achoubir", "Adam", "adam.achoubir@ensam.ma", Role.ADMIN, null);
         utilisateurRepository.save(admin);
         prof = utilisateurRepository.save(prof);
 
