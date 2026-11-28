@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content">
+  <h3>Utilisateurs</h3>
+  <a class="btn btn-primary my-3" th:href="@{/admin/utilisateurs/nouveau}">+ Nouvel utilisateur</a>
+  <table class="table table-striped">
+    <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Rôle</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="u : ${listUtilisateurs}">
+        <td th:text="${u.nom}"></td>
+        <td th:text="${u.prenom}"></td>
+        <td th:text="${u.email}"></td>
+        <td th:text="${u.role}"></td>
+        <td>
+          <a class="btn btn-sm btn-secondary" th:href="@{/admin/utilisateurs/{id}/modifier(id=${u.id})}">Modifier</a>
+          <form class="d-inline" th:action="@{/admin/utilisateurs/{id}/supprimer(id=${u.id})}" method="post"
+                onsubmit="return confirm('Supprimer cet utilisateur ?')">
+            <button class="btn btn-sm btn-danger">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
