@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content">
+  <h3>Bienvenue, <span th:text="${session.user.prenom}"></span></h3>
+  <p>Réservation des salles de l'ENSAM Casablanca.</p>
+</div>
+</body>
+</html>
