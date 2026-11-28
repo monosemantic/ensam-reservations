@@ -25,23 +25,23 @@ public class Utilisateur {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @NotEmpty
-  @Size(max = 50)
+  @NotEmpty(message = "Le nom est obligatoire")
+  @Size(max = 50, message = "50 caractères maximum")
   @Column(name = "nom", length = 50, nullable = false)
   private String nom;
 
-  @NotEmpty
-  @Size(max = 50)
+  @NotEmpty(message = "Le prénom est obligatoire")
+  @Size(max = 50, message = "50 caractères maximum")
   @Column(name = "prenom", length = 50, nullable = false)
   private String prenom;
 
-  @NotEmpty
-  @Email
-  @Size(max = 100)
+  @NotEmpty(message = "L'e-mail est obligatoire")
+  @Email(message = "E-mail invalide")
+  @Size(max = 100, message = "100 caractères maximum")
   @Column(name = "email", length = 100, nullable = false, unique = true)
   private String email;
 
-  @NotNull
+  @NotNull(message = "Le rôle est obligatoire")
   @Enumerated(EnumType.STRING)
   @Column(name = "role", length = 20, nullable = false)
   private Role role;
