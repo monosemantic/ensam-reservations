@@ -103,6 +103,18 @@ class ReservationControllerTest {
   }
 
   @Test
+  void nouvelle_avecSalleId_preselectionneSalle() throws Exception {
+    when(salleService.getAllSalles()).thenReturn(List.of(salle));
+
+    mockMvc.perform(get("/reservations/nouvelle").session(session).param("salleId", "1"))
+        .andExpect(status().isOk())
+        .andExpect(view().name("reservations/reservation-form"))
+        .andExpect(model().attribute("reservationForm",
+            org.hamcrest.Matchers.hasProperty("salleId", org.hamcrest.Matchers.is(1L))))
+        .andExpect(content().string(containsString("selected=\"selected\"")));
+  }
+
+  @Test
   void save_valide_redirigeAvecSucces() throws Exception {
     mockMvc.perform(post("/reservations/save").session(session)
             .param("salleId", "1")
