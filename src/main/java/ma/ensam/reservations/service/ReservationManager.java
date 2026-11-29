@@ -8,6 +8,7 @@ import ma.ensam.reservations.dao.repositories.ReservationRepository;
 import ma.ensam.reservations.dto.ReservationForm;
 import ma.ensam.reservations.exception.ChevauchementException;
 import ma.ensam.reservations.exception.OperationInterditeException;
+import ma.ensam.reservations.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -60,5 +61,36 @@ public class ReservationManager implements ReservationService {
   @Override
   public List<Reservation> getReservationsByUtilisateur(Long utilisateurId) {
     return reservationRepository.findByUtilisateurId(utilisateurId);
+  }
+
+  @Override
+  public List<Reservation> getAllReservations() {
+    return reservationRepository.findAll();
+  }
+
+  @Override
+  public Reservation getReservationById(Long id) {
+    return reservationRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Réservation introuvable (id=" + id + ")"));
+  }
+
+  @Override
+  public Reservation validerReservation(Long id) {
+    Reservation reservation = getReservationById(id);
+    if (reservation.getStatut() != StatutReservation.EN_ATTENTE) {
+      throw new OperationInterditeException("Seule une réservation en attente peut être validée.");
+    }
+    reservation.setStatut(StatutReservation.VALIDEE);
+    return reservationRepository.save(reservation);
+  }
+
+  @Override
+  public Reservation refuserReservation(Long id) {
+    Reservation reservation = getReservationById(id);
+    if (reservation.getStatut() != StatutReservation.EN_ATTENTE) {
+      throw new OperationInterditeException("Seule une réservation en attente peut être refusée.");
+    }
+    reservation.setStatut(StatutReservation.REFUSEE);
+    return reservationRepository.save(reservation);
   }
 }

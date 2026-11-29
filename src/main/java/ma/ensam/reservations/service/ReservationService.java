@@ -10,4 +10,12 @@ public interface ReservationService {
   Reservation creerReservation(ReservationForm form, Long utilisateurId);
 
   List<Reservation> getReservationsByUtilisateur(Long utilisateurId);
+
+  List<Reservation> getAllReservations();
+
+  Reservation getReservationById(Long id);
+
+  Reservation validerReservation(Long id);
+
+  Reservation refuserReservation(Long id);
 }
