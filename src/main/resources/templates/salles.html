@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content">
+  <h3>Liste des salles</h3>
+
+  <form th:action="@{/salles}" method="get" class="row g-2 my-3">
+    <div class="col-auto">
+      <input type="text" name="keyword" class="form-control" th:value="${keyword}"
+             placeholder="Rechercher par nom...">
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+    </div>
+    <div class="col-auto" th:if="${keyword != null and !keyword.isEmpty()}">
+      <a class="btn btn-secondary" th:href="@{/salles}">Réinitialiser</a>
+    </div>
+  </form>
+
+  <p class="text-muted" th:if="${#lists.isEmpty(listSalles)}">Aucune salle trouvée.</p>
+
+  <table class="table table-striped" th:if="${!#lists.isEmpty(listSalles)}">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Type</th>
+        <th>Capacité</th>
+        <th>Département</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="s : ${listSalles}">
+        <td th:text="${s.nom}"></td>
+        <td th:text="${s.type}"></td>
+        <td th:text="${s.capacite}"></td>
+        <td th:text="${s.departement != null ? s.departement.nom : ''}"></td>
+        <td>
+          <a class="btn btn-sm btn-primary" th:href="@{/reservations/nouvelle(salleId=${s.id})}">Réserver</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <nav th:if="${#arrays.length(pages) > 0}">
+    <ul class="pagination">
+      <li class="page-item" th:each="p, status : ${pages}"
+          th:classappend="${status.index == currentPage} ? 'active'">
+        <a class="page-link"
+           th:href="@{/salles(page=${status.index}, keyword=${keyword})}"
+           th:text="${status.index + 1}"></a>
+      </li>
+    </ul>
+  </nav>
+</div>
+</body>
+</html>

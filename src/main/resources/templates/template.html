@@ -12,8 +12,9 @@
   <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-3">
   <a class="navbar-brand" th:href="@{/}">ENSAM Réservations</a>
   <ul class="navbar-nav me-auto flex-row gap-3" th:if="${session.user != null}">
-    <li class="nav-item"><a class="nav-link" th:href="@{/reservations}">Mes réservations</a></li>
+    <li class="nav-item"><a class="nav-link" th:href="@{/salles}">Salles disponibles</a></li>
     <li class="nav-item"><a class="nav-link" th:href="@{/reservations/nouvelle}">Nouvelle réservation</a></li>
+    <li class="nav-item"><a class="nav-link" th:href="@{/reservations}">Mes réservations</a></li>
     <th:block th:if="${session.user.role.name() == 'ADMIN'}">
       <li class="nav-item"><a class="nav-link" th:href="@{/admin/departements}">Départements</a></li>
       <li class="nav-item"><a class="nav-link" th:href="@{/admin/salles}">Salles</a></li>
