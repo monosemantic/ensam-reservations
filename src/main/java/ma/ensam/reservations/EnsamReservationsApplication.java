@@ -39,13 +39,15 @@ public class EnsamReservationsApplication {
         salleRepository.save(new Salle(null, "Salle Cours 2", 45, TypeSalle.SALLE_COURS, indus, null));
         salleRepository.save(new Salle(null, "Salle TP Automatisme", 25, TypeSalle.SALLE_TP, indus, null));
 
-        Utilisateur admin = new Utilisateur(null, "Bourghel", "Badr Eddine", "badreddine.admin@ensam.ma", Role.ADMIN,
+        Utilisateur admin = new Utilisateur(null, "Bourghel", "Badr Eddine", "bourghel.badreddine@ensam-casa.ma",
+            Role.ADMIN,
             null);
         Utilisateur adam = new Utilisateur(null, "Achoubir", "Adam", "adam.achoubir@ensam.ma", Role.ADMIN, null);
         utilisateurRepository.save(admin);
         adam = utilisateurRepository.save(adam);
 
-        // Reservation deja validee demain 9h-11h pour tester le chevauchement et le creneau colle
+        // Reservation deja validee demain 9h-11h pour tester le chevauchement et le
+        // creneau colle
         Reservation res = new Reservation(
             null,
             LocalDate.now().plusDays(1),
