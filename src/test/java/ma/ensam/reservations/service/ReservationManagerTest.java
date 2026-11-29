@@ -5,6 +5,7 @@ import ma.ensam.reservations.dao.repositories.ReservationRepository;
 import ma.ensam.reservations.dto.ReservationForm;
 import ma.ensam.reservations.exception.ChevauchementException;
 import ma.ensam.reservations.exception.OperationInterditeException;
+import ma.ensam.reservations.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -15,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -102,5 +104,74 @@ class ReservationManagerTest {
 
     assertEquals(1, result.size());
     assertEquals(10L, result.get(0).getId());
+  }
+
+  @Test
+  void getAllReservations_retourneListe() {
+    Reservation r = new Reservation(10L, form.getDate(), form.getHeureDebut(), form.getHeureFin(),
+        "Cours JEE", StatutReservation.EN_ATTENTE, salle, enseignant);
+    when(reservationRepository.findAll()).thenReturn(List.of(r));
+
+    List<Reservation> result = reservationManager.getAllReservations();
+
+    assertEquals(1, result.size());
+  }
+
+  @Test
+  void getReservationById_introuvable_leveException() {
+    when(reservationRepository.findById(99L)).thenReturn(Optional.empty());
+
+    assertThrows(ResourceNotFoundException.class,
+        () -> reservationManager.getReservationById(99L));
+  }
+
+  @Test
+  void validerReservation_enAttente_passeAValidee() {
+    Reservation r = new Reservation(10L, form.getDate(), form.getHeureDebut(), form.getHeureFin(),
+        "Cours JEE", StatutReservation.EN_ATTENTE, salle, enseignant);
+    when(reservationRepository.findById(10L)).thenReturn(Optional.of(r));
+    when(reservationRepository.save(r)).thenReturn(r);
+
+    Reservation saved = reservationManager.validerReservation(10L);
+
+    assertEquals(StatutReservation.VALIDEE, saved.getStatut());
+    verify(reservationRepository).save(r);
+  }
+
+  @Test
+  void validerReservation_dejaTraitee_leveOperationInterdite() {
+    Reservation r = new Reservation(10L, form.getDate(), form.getHeureDebut(), form.getHeureFin(),
+        "Cours JEE", StatutReservation.REFUSEE, salle, enseignant);
+    when(reservationRepository.findById(10L)).thenReturn(Optional.of(r));
+
+    assertThrows(OperationInterditeException.class,
+        () -> reservationManager.validerReservation(10L));
+
+    verify(reservationRepository, never()).save(any());
+  }
+
+  @Test
+  void refuserReservation_enAttente_passeARefusee() {
+    Reservation r = new Reservation(10L, form.getDate(), form.getHeureDebut(), form.getHeureFin(),
+        "Cours JEE", StatutReservation.EN_ATTENTE, salle, enseignant);
+    when(reservationRepository.findById(10L)).thenReturn(Optional.of(r));
+    when(reservationRepository.save(r)).thenReturn(r);
+
+    Reservation saved = reservationManager.refuserReservation(10L);
+
+    assertEquals(StatutReservation.REFUSEE, saved.getStatut());
+    verify(reservationRepository).save(r);
+  }
+
+  @Test
+  void refuserReservation_dejaTraitee_leveOperationInterdite() {
+    Reservation r = new Reservation(10L, form.getDate(), form.getHeureDebut(), form.getHeureFin(),
+        "Cours JEE", StatutReservation.VALIDEE, salle, enseignant);
+    when(reservationRepository.findById(10L)).thenReturn(Optional.of(r));
+
+    assertThrows(OperationInterditeException.class,
+        () -> reservationManager.refuserReservation(10L));
+
+    verify(reservationRepository, never()).save(any());
   }
 }
