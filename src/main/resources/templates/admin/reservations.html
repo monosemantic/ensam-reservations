@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content">
+  <h3>Gestion des réservations</h3>
+  <p class="text-muted" th:if="${#lists.isEmpty(listReservations)}">Aucune réservation enregistrée.</p>
+  <table class="table table-striped" th:if="${!#lists.isEmpty(listReservations)}">
+    <thead>
+      <tr>
+        <th>Salle</th>
+        <th>Demandeur</th>
+        <th>Date</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Motif</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="r : ${listReservations}">
+        <td th:text="${r.salle.nom}"></td>
+        <td th:text="${r.utilisateur.prenom + ' ' + r.utilisateur.nom}"></td>
+        <td th:text="${#temporals.format(r.date, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(r.heureDebut, 'HH:mm')}"></td>
+        <td th:text="${#temporals.format(r.heureFin, 'HH:mm')}"></td>
+        <td th:text="${r.motif}"></td>
+        <td>
+          <span th:if="${r.statut.name() == 'EN_ATTENTE'}" class="badge bg-warning text-dark">En attente</span>
+          <span th:if="${r.statut.name() == 'VALIDEE'}" class="badge bg-success">Validée</span>
+          <span th:if="${r.statut.name() == 'REFUSEE'}" class="badge bg-danger">Refusée</span>
+        </td>
+        <td>
+          <th:block th:if="${r.statut.name() == 'EN_ATTENTE'}">
+            <form class="d-inline" th:action="@{/admin/reservations/{id}/valider(id=${r.id})}" method="post">
+              <button type="submit" class="btn btn-sm btn-success">Valider</button>
+            </form>
+            <form class="d-inline" th:action="@{/admin/reservations/{id}/refuser(id=${r.id})}" method="post"
+                  onsubmit="return confirm('Refuser cette réservation ?')">
+              <button type="submit" class="btn btn-sm btn-danger">Refuser</button>
+            </form>
+          </th:block>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
