@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{template}">
+<body>
+<div layout:fragment="content" class="py-3">
+  <div th:if="${status == 403}">
+    <h3 class="text-danger">403 - Accès refusé</h3>
+    <p th:text="${message != null and !message.isEmpty()} ? ${message} : 'Vous n\'êtes pas autorisé à accéder à cette page.'"></p>
+  </div>
+  <div th:if="${status == 404}">
+    <h3 class="text-warning">404 - Page introuvable</h3>
+    <p th:text="${message != null and !message.isEmpty()} ? ${message} : 'La ressource demandée est introuvable.'"></p>
+  </div>
+  <div th:if="${status == 500}">
+    <h3 class="text-danger">500 - Erreur interne</h3>
+    <p th:text="${message != null and !message.isEmpty()} ? ${message} : 'Une erreur interne est survenue.'"></p>
+  </div>
+  <div th:if="${status != 403 and status != 404 and status != 500}">
+    <h3 class="text-danger" th:text="${(status != null ? status + ' - ' : '') + 'Erreur'}">Erreur</h3>
+    <p th:text="${message != null and !message.isEmpty()} ? ${message} : 'Une erreur est survenue.'"></p>
+  </div>
+  <a class="btn btn-primary mt-2" th:href="@{/}">Retour à l'accueil</a>
+</div>
+</body>
+</html>
