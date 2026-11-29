@@ -8,6 +8,8 @@ import ma.ensam.reservations.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import ma.ensam.reservations.dao.repositories.ReservationRepository;
 import ma.ensam.reservations.exception.OperationInterditeException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -23,6 +25,12 @@ public class SalleManager implements SalleService {
   @Override
   public List<Salle> getAllSalles() {
     return salleRepository.findAll();
+  }
+
+  @Override
+  public Page<Salle> searchSalles(String keyword, int page, int size) {
+    String kw = (keyword == null) ? "" : keyword.trim();
+    return salleRepository.findByNomContainsIgnoreCase(kw, PageRequest.of(Math.max(page, 0), size));
   }
 
   @Override

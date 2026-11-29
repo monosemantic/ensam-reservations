@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -37,8 +38,12 @@ public class ReservationController {
   }
 
   @GetMapping("/nouvelle")
-  public String nouvelle(Model model) {
-    model.addAttribute("reservationForm", new ReservationForm());
+  public String nouvelle(@RequestParam(required = false) Long salleId, Model model) {
+    ReservationForm form = new ReservationForm();
+    if (salleId != null) {
+      form.setSalleId(salleId);
+    }
+    model.addAttribute("reservationForm", form);
     model.addAttribute("salles", salleService.getAllSalles());
     return "reservations/reservation-form";
   }
